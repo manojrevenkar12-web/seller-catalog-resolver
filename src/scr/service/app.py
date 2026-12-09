@@ -1,6 +1,7 @@
 """HTTP API. `uvicorn scr.service.app:app`."""
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -10,7 +11,8 @@ from pydantic import BaseModel, Field
 from scr.service.engine import Engine
 from scr.world.taxonomy import CATEGORIES
 
-ROOT = Path(__file__).resolve().parents[3]
+# Where configs/ lives: the repository in development, /app in the container.
+ROOT = Path(os.environ.get("SCR_ROOT", Path(__file__).resolve().parents[3])).resolve()
 app = FastAPI(title="seller-catalog-resolver", version="0.1.0")
 
 
