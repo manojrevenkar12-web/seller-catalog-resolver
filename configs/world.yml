@@ -1,0 +1,15 @@
+# The simulated marketplace. Dev and held-out worlds differ only by seed.
+seeds: {dev: 61, heldout: 6161}
+weeks: 6                      # weeks of new listings after the reviewed catalogue (week 0)
+wave_week: 3                  # bulk importers join with a style the catalogue has never seen
+families_per_category: 140
+variant_rate: 0.55            # chance a family has a second variant (half that for a third)
+existing_share: 0.55          # families already in the catalogue at week 0
+history_listing_share: 0.55   # chance a further listing of an existing product is also in week 0
+listing_geom_p: 0.5
+max_listings_per_product: 6
+sellers: 260
+importers: 30
+importer_share_after_wave: 0.3
+photo_rate: 0.92
+lang_mix: {fr: 0.42, es: 0.16, it: 0.16, de: 0.16, en: 0.10}

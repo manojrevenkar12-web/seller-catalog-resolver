@@ -1,0 +1,74 @@
+# Pre-registered claims. Written after the dev world, committed before the held-out world is run, never edited after.
+# Each claim is a comparison on results/<split>.json. `path` reads a number; `op` compares it.
+claims:
+  # --- catalogue: categorise and extract
+  - id: resolver_beats_seller_rules
+    text: The resolver makes more new listings fully findable (right category, every key filter value right) than the seller's own category with first-match rules, by at least 10 points, and the 95% interval excludes zero.
+    checks:
+      - {path: compare.resolver_vs_seller_rules.findable_diff, op: ">=", value: 0.10}
+      - {path: compare.resolver_vs_seller_rules.findable_ci.0, op: ">", value: 0.0}
+  - id: resolver_beats_llm_all
+    text: The resolver makes more listings fully findable than sending every listing to the LLM/VLM, and the interval excludes zero.
+    checks:
+      - {path: compare.resolver_vs_llm_all.findable_ci.0, op: ">", value: 0.0}
+  - id: llm_all_publishes_more_wrong_values
+    text: Sending every listing to the LLM/VLM publishes at least twice as many wrong filter values per 1,000 listings as the cascade.
+    checks:
+      - {path: designs.llm_all.wrong_values_per_1k, op: ">=", ref: designs.cascade.wrong_values_per_1k, factor: 2.0}
+  - id: cascade_cheaper_than_llm_all
+    text: The cascade (small models, reader where unsure, reviewers for disagreements) costs less per 1,000 listings than the LLM/VLM on everything.
+    checks:
+      - {path: designs.cascade.cost_per_1k_eur, op: "<", ref: designs.llm_all.cost_per_1k_eur}
+  - id: grounding_halves_wrong_values
+    text: Checking every reader value against the text or photo at least halves wrong filter values compared with trusting the reader.
+    checks:
+      - {path: designs.cascade_no_grounding.wrong_values_per_1k, op: ">=", ref: designs.cascade.wrong_values_per_1k, factor: 2.0}
+  - id: category_accuracy
+    text: The cascade puts at least 98% of new listings in the right category; the seller's own pick manages at most 92%.
+    checks:
+      - {path: designs.cascade.category_accuracy, op: ">=", value: 0.98}
+      - {path: designs.seller_rules.category_accuracy, op: "<=", value: 0.92}
+  - id: published_values_are_right
+    text: At least 96% of the filter values the cascade publishes are right.
+    checks:
+      - {path: designs.cascade.facet_precision, op: ">=", value: 0.96}
+  - id: matching_fills_facets
+    text: Matching new listings to existing product pages adds at least 1 point of key-facet coverage and costs at most 10 wrong values per 1,000 listings.
+    checks:
+      - {path: designs.resolver.facet_coverage, op: ">=", ref: designs.cascade.facet_coverage, add: 0.01}
+      - {path: designs.resolver.wrong_values_per_1k, op: "<=", ref: designs.cascade.wrong_values_per_1k, add: 10}
+  # --- matching duplicate offers
+  - id: matching_precision
+    text: Merges made by the resolver are at least 88% precise (pairwise), more precise than GTIN alone.
+    checks:
+      - {path: matching.resolver.precision, op: ">=", value: 0.88}
+      - {path: matching.resolver.precision, op: ">=", ref: matching.gtin_only.precision}
+  - id: attaches_to_existing_pages
+    text: The resolver attaches at least 1.8 times as many new listings to their existing product page as GTIN matching.
+    checks:
+      - {path: matching.resolver.attached_to_existing_page, op: ">=", ref: matching.gtin_only.attached_to_existing_page, factor: 1.8}
+  - id: guard_prevents_mixed_products
+    text: Fewer new listings end up in a cluster that mixes products than with GTIN matching, and less than half as many as with the same classifier without the facet and variant guards.
+    checks:
+      - {path: matching.resolver.new_listings_in_mixed_clusters_per_1k, op: "<", ref: matching.gtin_only.new_listings_in_mixed_clusters_per_1k}
+      - {path: matching.resolver.new_listings_in_mixed_clusters_per_1k, op: "<", ref: matching.classifier.new_listings_in_mixed_clusters_per_1k, factor: 0.5}
+  # --- weekly retraining on what reviewers and agreeing models confirm
+  - id: retraining_learns_new_sellers
+    text: After the bulk importers arrive, weekly retraining raises their category accuracy in the last week by at least 1 point over a frozen model.
+    checks:
+      - {path: flywheel.importer_last_week_accuracy_gain, op: ">=", value: 0.01}
+  - id: retraining_lowers_escalation
+    text: Weekly retraining handles more of the importers' listings without the reader or a person in the last two weeks than a frozen model.
+    checks:
+      - {path: flywheel.importer_auto_share_gain, op: ">", value: 0.0}
+  # --- reviewers and the reader
+  - id: few_reviewer_hours
+    text: The cascade needs at most half an hour of reviewer time per 1,000 new listings.
+    checks:
+      - {path: designs.cascade.review_hours_per_1k, op: "<=", value: 0.5}
+  - id: cascade_robust_to_reader
+    text: With a stronger or a weaker reader, the cascade still makes more listings findable, with fewer wrong values, than the reader on everything.
+    checks:
+      - {path: sensitivity.stronger_reader.cascade.findable_share, op: ">", ref: sensitivity.stronger_reader.llm_all.findable_share}
+      - {path: sensitivity.weaker_reader.cascade.findable_share, op: ">", ref: sensitivity.weaker_reader.llm_all.findable_share}
+      - {path: sensitivity.stronger_reader.cascade.wrong_values_per_1k, op: "<", ref: sensitivity.stronger_reader.llm_all.wrong_values_per_1k}

@@ -1,0 +1,37 @@
+# The resolver. Thresholds were set on the dev world and are not changed for the held-out run.
+categoriser: {C: 8.0}
+thresholds:
+  category_accept: 0.80        # small model publishes its category at or above this confidence
+  attr_accept: 0.85            # small model publishes an attribute at or above this confidence
+  reader_overrides_below: 0.50 # if the small model is below this, a grounded reader value wins a disagreement
+  match_merge: 0.90            # pair probability to merge without a person
+  match_reject: 0.25           # below this, not the same product
+  match_title_similarity: 0.97 # the title-similarity baseline merges at or above this cosine (best F1 on dev)
+reader:
+  # A simulated LLM (text) and VLM (text + photo). Accuracy and price are assumptions, stated here and varied in the
+  # sensitivity study; the real adapter (src/scr/resolve/reader.py, OpenAIReader) is not run in this repository.
+  category_accuracy: 0.955
+  category_accuracy_hard: 0.88      # confusable pairs and unseen abbreviations
+  attr_accuracy_written: 0.965      # the value is in the text
+  attr_accuracy_paired: 0.93        # 4x40, M8x40, 30x60: which number is which
+  visual_accuracy: 0.93             # the value is only in the photo (VLM)
+  hallucination_when_absent: 0.18   # the value is nowhere, the model returns one anyway
+  text_cost_eur: 0.0035             # per listing
+  vision_cost_eur: 0.0080           # per listing with a photo read
+small_model_cost_eur: 0.00002       # per listing, CPU
+reviewers:
+  hours_per_week: 45                # dev world scale: about 1,250 new listings a week
+  seconds_per_listing: 30
+  seconds_per_open_field: 6
+  seconds_per_pair: 15
+  accuracy: 0.985
+  eur_per_hour: 30
+  pair_share: 0.25                  # share of review time that may go to duplicate pairs
+study:
+  review_hours_sweep: [0, 1, 2, 5, 45]
+  reader_sensitivity:
+    stronger_reader: {category_accuracy: 0.98, category_accuracy_hard: 0.95, attr_accuracy_written: 0.99, attr_accuracy_paired: 0.97, hallucination_when_absent: 0.05}
+    weaker_reader: {category_accuracy: 0.92, category_accuracy_hard: 0.82, attr_accuracy_written: 0.94, attr_accuracy_paired: 0.88, hallucination_when_absent: 0.30}
+retrain:
+  weekly: true
+  silver_labels: true          # also learn from listings where the small model and the reader agreed and every value is grounded

@@ -1,0 +1,43 @@
+# The same checks for a GitLab pipeline.
+stages: [test, reproduce, build]
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+python:
+  stage: test
+  image: python:3.12
+  services:
+    - name: pgvector/pgvector:pg16
+      alias: postgres
+  variables:
+    POSTGRES_PASSWORD: ci
+    POSTGRES_DB: catalogue
+    PG_DSN: postgresql://postgres:ci@postgres:5432/catalogue
+  script:
+    - pip install -e ".[dev,pg]"
+    - ruff check src tests
+    - pytest -q
+    - scr claims
+    - scr readme && git diff --exit-code README.md docs/charts/
+
+reproduce:
+  stage: reproduce
+  image: python:3.12
+  script:
+    - pip install -e ".[dev]"
+    - cp results/dev.json /tmp/dev.json && scr dev
+    - python -c "import json; a=json.load(open('/tmp/dev.json')); b=json.load(open('results/dev.json')); assert a['designs']['resolver']['findable_share']==b['designs']['resolver']['findable_share']"
+
+dashboard:
+  stage: test
+  image: node:22
+  script:
+    - cd dashboard && npm ci && npm test && npm run build
+
+image:
+  stage: build
+  image: docker:27
+  services: [docker:27-dind]
+  script:
+    - docker build -t "$CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA" .

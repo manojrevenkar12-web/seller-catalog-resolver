@@ -1,0 +1,9 @@
+.dtable { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); }
+.drow { display: grid; grid-template-columns: minmax(200px, 1.2fr) 1fr 1fr 1fr; gap: var(--s4); padding: var(--s3) var(--s4); border-bottom: 1px solid var(--rule); align-items: center; }
+.drow:last-child { border-bottom: 0; }
+.dhead { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.drow-hi .dname { font-weight: 700; color: var(--teal); }
+.dcell { display: grid; grid-template-columns: 1fr 4.5em; gap: var(--s2); align-items: center; }
+.dcell b { font-weight: 600; text-align: right; }
+.note { color: var(--muted); max-width: 75ch; margin-top: var(--s4); }
+@media (max-width: 860px) { .drow { grid-template-columns: 1fr; } .dhead { display: none; } }

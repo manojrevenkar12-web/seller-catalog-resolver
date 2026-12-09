@@ -1,0 +1,13 @@
+.chartcard { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: var(--s4); }
+.lines { width: 100%; height: auto; display: block; }
+.lines .grid { stroke: var(--rule); }
+.lines .axis { font-size: 12px; fill: var(--muted); font-family: var(--font); }
+.lines .lab { font-size: 13px; font-weight: 600; font-family: var(--font); }
+.t { border-collapse: collapse; background: var(--card); border: 1px solid var(--rule); min-width: min(640px, 100%); }
+.t th { text-align: left; font-size: 0.85rem; color: var(--muted); font-weight: 600; padding: var(--s2) var(--s4); border-bottom: 1px solid var(--rule); }
+.t td { padding: var(--s2) var(--s4); border-bottom: 1px solid var(--rule); }
+.claims { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); max-width: 90ch; }
+.claims li { display: grid; grid-template-columns: 4.5em 1fr; gap: var(--s3); background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--teal); padding: var(--s2) var(--s4); border-radius: 0 var(--r) var(--r) 0; }
+.claims li b { color: var(--teal); }
+.claims .c-no { border-left-color: var(--brick); }
+.claims .c-no b { color: var(--brick); }

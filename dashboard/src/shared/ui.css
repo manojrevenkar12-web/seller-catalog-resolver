@@ -1,0 +1,24 @@
+.section { margin: 0 0 var(--s7); }
+.section h2 { font-size: 1.75rem; letter-spacing: -0.01em; margin-bottom: var(--s2); }
+.lede { color: var(--muted); max-width: 70ch; margin: 0 0 var(--s5); }
+.skeleton { display: grid; gap: var(--s3); padding: var(--s6) 0; }
+.skeleton-row { height: 18px; border-radius: 3px; background: linear-gradient(90deg, var(--rule), #e6e9ec, var(--rule)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.state { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r); padding: var(--s6); max-width: 60ch; }
+.state-error { border-color: var(--brick); }
+.state-title { font-weight: 700; font-size: 1.15rem; margin: 0 0 var(--s2); }
+.state-body { color: var(--muted); margin: 0 0 var(--s4); }
+.button { font: inherit; font-weight: 600; background: var(--ink); color: #fff; border: 0; border-radius: var(--r); padding: var(--s2) var(--s4); cursor: pointer; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s4); margin-bottom: var(--s6); }
+.figure { border-left: 3px solid var(--slate); padding: var(--s1) 0 var(--s1) var(--s4); display: grid; gap: var(--s1); }
+.figure strong { font-size: 2.3rem; font-weight: 700; line-height: 1; }
+.figure span { color: var(--muted); font-size: 0.95rem; }
+.figure-good { border-color: var(--teal); }
+.figure-good strong { color: var(--teal); }
+.figure-bad { border-color: var(--brick); }
+.figure-bad strong { color: var(--brick); }
+.meter { height: 14px; background: transparent; }
+.meter-bar { height: 100%; border-radius: 2px; transition: width 300ms var(--ease-out); }
+.meter-hi { background: var(--teal); }
+.meter-base { background: var(--slate); }
+.meter-bad { background: var(--brick); }

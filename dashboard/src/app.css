@@ -1,0 +1,12 @@
+.shell { min-height: 100vh; display: grid; grid-template-rows: auto 1fr auto; }
+.top { background: var(--ink); color: #fff; padding: var(--s5) var(--s6) 0; display: grid; gap: var(--s4); }
+.brand h1 { font-size: 2.1rem; letter-spacing: -0.015em; }
+.brand p { margin: var(--s1) 0 0; color: #c9ced4; }
+.brand b { color: var(--marker); }
+.tabs { display: flex; gap: var(--s1); flex-wrap: wrap; }
+.tab { font: inherit; font-weight: 600; color: #c9ced4; background: transparent; border: 0; padding: var(--s3) var(--s4); cursor: pointer; border-radius: var(--r) var(--r) 0 0; }
+.tab:hover { color: #fff; }
+.tab-on, .tab-on:hover { background: var(--paper); color: var(--ink); }
+.main { padding: var(--s6); max-width: 1280px; width: 100%; margin: 0 auto; }
+.foot { color: var(--muted); font-size: 0.9rem; padding: var(--s4) var(--s6); border-top: 1px solid var(--rule); }
+@media (max-width: 700px) { .top { padding: var(--s4) var(--s4) 0; } .main { padding: var(--s4); } }

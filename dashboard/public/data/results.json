@@ -1,0 +1,1398 @@
+{
+ "split": "dev",
+ "names": {
+  "seller_rules": "Seller's category + rules",
+  "small_only": "Small models only",
+  "llm_all": "LLM/VLM on every listing",
+  "cascade": "Cascade",
+  "cascade_no_grounding": "Cascade, reader trusted",
+  "cascade_no_reviewers": "Cascade, no reviewers",
+  "cascade_frozen": "Cascade, never retrained",
+  "resolver": "Resolver (cascade + matching)"
+ },
+ "match_names": {
+  "gtin_only": "GTIN only",
+  "title_similarity": "Title similarity",
+  "classifier": "Classifier, no guards",
+  "resolver": "Resolver"
+ },
+ "results": {
+  "compare": {
+   "cascade_vs_llm_all": {
+    "findable_ci": [
+     0.0727,
+     0.0851
+    ],
+    "findable_diff": 0.0788
+   },
+   "resolver_vs_cascade": {
+    "findable_ci": [
+     0.0318,
+     0.0403
+    ],
+    "findable_diff": 0.036,
+    "wrong_per_1k_ci": [
+     2.0,
+     5.7
+    ],
+    "wrong_per_1k_diff": 3.8
+   },
+   "resolver_vs_llm_all": {
+    "findable_ci": [
+     0.1079,
+     0.1222
+    ],
+    "findable_diff": 0.1148,
+    "wrong_per_1k_ci": [
+     -169.5,
+     -150.5
+    ],
+    "wrong_per_1k_diff": -160.0
+   },
+   "resolver_vs_seller_rules": {
+    "findable_ci": [
+     0.1716,
+     0.1895
+    ],
+    "findable_diff": 0.1807,
+    "wrong_per_1k_ci": [
+     -81.3,
+     -63.8
+    ],
+    "wrong_per_1k_diff": -72.5
+   },
+   "resolver_vs_small_only": {
+    "findable_ci": [
+     0.1107,
+     0.1262
+    ],
+    "findable_diff": 0.1185,
+    "wrong_per_1k_ci": [
+     -14.8,
+     -3.6
+    ],
+    "wrong_per_1k_diff": -9.0
+   }
+  },
+  "designs": {
+   "cascade": {
+    "category_accuracy": 0.992,
+    "cost_per_1k_eur": 6.62,
+    "facet_coverage": 0.7692,
+    "facet_precision": 0.9724,
+    "findable_share": 0.6184,
+    "listings": 7589,
+    "missing_per_1k": 442.9,
+    "reader_share": 0.4907,
+    "review_hours_per_1k": 0.14,
+    "reviewed_share": 0.0137,
+    "vision_share": 0.1008,
+    "wrong_values_per_1k": 47.0
+   },
+   "cascade_frozen": {
+    "category_accuracy": 0.9858,
+    "cost_per_1k_eur": 7.32,
+    "facet_coverage": 0.7654,
+    "facet_precision": 0.9704,
+    "findable_share": 0.614,
+    "listings": 7589,
+    "missing_per_1k": 449.6,
+    "reader_share": 0.5115,
+    "review_hours_per_1k": 0.16,
+    "reviewed_share": 0.0161,
+    "vision_share": 0.1003,
+    "wrong_values_per_1k": 50.2
+   },
+   "cascade_no_grounding": {
+    "category_accuracy": 0.9913,
+    "cost_per_1k_eur": 6.45,
+    "facet_coverage": 0.7694,
+    "facet_precision": 0.9273,
+    "findable_share": 0.6188,
+    "listings": 7589,
+    "missing_per_1k": 360.0,
+    "reader_share": 0.4912,
+    "review_hours_per_1k": 0.13,
+    "reviewed_share": 0.0132,
+    "vision_share": 0.1008,
+    "wrong_values_per_1k": 129.8
+   },
+   "cascade_no_reviewers": {
+    "category_accuracy": 0.9851,
+    "cost_per_1k_eur": 2.61,
+    "facet_coverage": 0.7632,
+    "facet_precision": 0.9705,
+    "findable_share": 0.6115,
+    "listings": 7589,
+    "missing_per_1k": 449.6,
+    "reader_share": 0.5115,
+    "review_hours_per_1k": 0.0,
+    "reviewed_share": 0.0,
+    "vision_share": 0.1003,
+    "wrong_values_per_1k": 49.9
+   },
+   "llm_all": {
+    "category_accuracy": 0.9341,
+    "cost_per_1k_eur": 8.38,
+    "facet_coverage": 0.6971,
+    "facet_precision": 0.8768,
+    "findable_share": 0.5396,
+    "listings": 7589,
+    "missing_per_1k": 0.0,
+    "reader_share": 1.0,
+    "review_hours_per_1k": 0.0,
+    "reviewed_share": 0.0,
+    "vision_share": 0.6097,
+    "wrong_values_per_1k": 210.8
+   },
+   "resolver": {
+    "category_accuracy": 0.992,
+    "cost_per_1k_eur": 63.54,
+    "facet_coverage": 0.7918,
+    "facet_precision": 0.971,
+    "facets_corrected": 20,
+    "facets_filled": 398,
+    "findable_share": 0.6544,
+    "listings": 7589,
+    "reader_share": 0.4907,
+    "review_hours_per_1k": 2.03,
+    "reviewed_share": 0.0137,
+    "vision_share": 0.1008,
+    "wrong_values_per_1k": 50.9
+   },
+   "seller_rules": {
+    "category_accuracy": 0.8842,
+    "cost_per_1k_eur": 0.0,
+    "facet_coverage": 0.6328,
+    "facet_precision": 0.917,
+    "findable_share": 0.4737,
+    "listings": 7589,
+    "missing_per_1k": 0.0,
+    "reader_share": 0.0,
+    "review_hours_per_1k": 0.0,
+    "reviewed_share": 0.0,
+    "vision_share": 0.0,
+    "wrong_values_per_1k": 123.3
+   },
+   "small_only": {
+    "category_accuracy": 0.9718,
+    "cost_per_1k_eur": 0.02,
+    "facet_coverage": 0.7046,
+    "facet_precision": 0.9621,
+    "findable_share": 0.5359,
+    "listings": 7589,
+    "missing_per_1k": 0.0,
+    "reader_share": 0.0,
+    "review_hours_per_1k": 0.0,
+    "reviewed_share": 0.0,
+    "vision_share": 0.0,
+    "wrong_values_per_1k": 59.8
+   }
+  },
+  "flywheel": {
+   "importer_auto_share_gain": 0.0586,
+   "importer_auto_share_last_two_weeks": {
+    "cascade": 0.4783,
+    "cascade_frozen": 0.4198
+   },
+   "importer_last_week_accuracy": {
+    "cascade": 0.9842,
+    "cascade_frozen": 0.954
+   },
+   "importer_last_week_accuracy_gain": 0.0302
+  },
+  "history_listings": 4271,
+  "languages": [
+   "de",
+   "en",
+   "es",
+   "fr",
+   "it"
+  ],
+  "listings": 11860,
+  "matching": {
+   "classifier": {
+    "attached_to_existing_page": 0.4463,
+    "attached_when_identifiable": 0.5952,
+    "blocked_by_guard": 0,
+    "candidate_pairs": 62397,
+    "held_as_variant": 0,
+    "listings_corrected": 0,
+    "missed_pairs": 4612,
+    "new_listings_in_mixed_clusters_per_1k": 133.1,
+    "pairs_reviewed": 0,
+    "precision": 0.7506,
+    "recall": 0.4841,
+    "review_hours": 0.0,
+    "wrong_pairs": 1438
+   },
+   "gtin_only": {
+    "attached_to_existing_page": 0.2472,
+    "attached_when_identifiable": 0.3441,
+    "blocked_by_guard": 0,
+    "candidate_pairs": 62397,
+    "held_as_variant": 0,
+    "listings_corrected": 0,
+    "missed_pairs": 6836,
+    "new_listings_in_mixed_clusters_per_1k": 61.5,
+    "pairs_reviewed": 0,
+    "precision": 0.8382,
+    "recall": 0.2353,
+    "review_hours": 0.0,
+    "wrong_pairs": 406
+   },
+   "resolver": {
+    "attached_to_existing_page": 0.5507,
+    "attached_when_identifiable": 0.7008,
+    "blocked_by_guard": 1231,
+    "candidate_pairs": 62397,
+    "held_as_variant": 1004,
+    "listings_corrected": 82,
+    "missed_pairs": 3966,
+    "new_listings_in_mixed_clusters_per_1k": 38.6,
+    "pairs_reviewed": 3462,
+    "precision": 0.9197,
+    "recall": 0.5563,
+    "review_hours": 14.4,
+    "wrong_pairs": 434
+   },
+   "title_similarity": {
+    "attached_to_existing_page": 0.012,
+    "attached_when_identifiable": 0.0146,
+    "blocked_by_guard": 0,
+    "candidate_pairs": 62397,
+    "held_as_variant": 0,
+    "listings_corrected": 0,
+    "missed_pairs": 8664,
+    "new_listings_in_mixed_clusters_per_1k": 256.3,
+    "pairs_reviewed": 0,
+    "precision": 0.011,
+    "recall": 0.0308,
+    "review_hours": 0.0,
+    "wrong_pairs": 24671
+   }
+  },
+  "products": 5717,
+  "readable_share": 0.6285,
+  "seconds": 250.8,
+  "seed": 61,
+  "sellers": 290,
+  "sensitivity": {
+   "stronger_reader": {
+    "cascade": {
+     "cost_per_1k_eur": 6.17,
+     "findable_share": 0.622,
+     "wrong_values_per_1k": 42.6
+    },
+    "llm_all": {
+     "cost_per_1k_eur": 8.38,
+     "findable_share": 0.5915,
+     "wrong_values_per_1k": 97.5
+    }
+   },
+   "weaker_reader": {
+    "cascade": {
+     "cost_per_1k_eur": 6.79,
+     "findable_share": 0.6158,
+     "wrong_values_per_1k": 50.5
+    },
+    "llm_all": {
+     "cost_per_1k_eur": 8.38,
+     "findable_share": 0.4877,
+     "wrong_values_per_1k": 310.3
+    }
+   }
+  },
+  "stream_listings": 7589,
+  "sweep": {
+   "0": {
+    "category_accuracy": 0.9912,
+    "cost_per_1k_eur": 2.54,
+    "facet_coverage": 0.7673,
+    "facet_precision": 0.9722,
+    "findable_share": 0.6164,
+    "listings": 7589,
+    "review_hours_per_1k": 0.0,
+    "wrong_values_per_1k": 47.3
+   },
+   "1": {
+    "category_accuracy": 0.992,
+    "cost_per_1k_eur": 6.62,
+    "facet_coverage": 0.7692,
+    "facet_precision": 0.9724,
+    "findable_share": 0.6184,
+    "listings": 7589,
+    "review_hours_per_1k": 0.14,
+    "wrong_values_per_1k": 47.0
+   },
+   "2": {
+    "category_accuracy": 0.992,
+    "cost_per_1k_eur": 6.62,
+    "facet_coverage": 0.7692,
+    "facet_precision": 0.9724,
+    "findable_share": 0.6184,
+    "listings": 7589,
+    "review_hours_per_1k": 0.14,
+    "wrong_values_per_1k": 47.0
+   },
+   "45": {
+    "category_accuracy": 0.992,
+    "cost_per_1k_eur": 6.62,
+    "facet_coverage": 0.7692,
+    "facet_precision": 0.9724,
+    "findable_share": 0.6184,
+    "listings": 7589,
+    "review_hours_per_1k": 0.14,
+    "wrong_values_per_1k": 47.0
+   },
+   "5": {
+    "category_accuracy": 0.992,
+    "cost_per_1k_eur": 6.62,
+    "facet_coverage": 0.7692,
+    "facet_precision": 0.9724,
+    "findable_share": 0.6184,
+    "listings": 7589,
+    "review_hours_per_1k": 0.14,
+    "wrong_values_per_1k": 47.0
+   }
+  },
+  "wave_week": 3,
+  "weekly": {
+   "cascade": [
+    {
+     "auto_share": 0.5027,
+     "category_accuracy": 0.9959,
+     "cohort": "established",
+     "cost_per_1k_eur": 8.22,
+     "listings": 736,
+     "open_after_review": 0.0,
+     "week": 1
+    },
+    {
+     "auto_share": 0.5457,
+     "category_accuracy": 0.9989,
+     "cohort": "established",
+     "cost_per_1k_eur": 4.89,
+     "listings": 920,
+     "open_after_review": 0.0,
+     "week": 2
+    },
+    {
+     "auto_share": 0.5136,
+     "category_accuracy": 0.997,
+     "cohort": "established",
+     "cost_per_1k_eur": 6.49,
+     "listings": 664,
+     "open_after_review": 0.0,
+     "week": 3
+    },
+    {
+     "auto_share": 0.4615,
+     "category_accuracy": 0.9662,
+     "cohort": "importer",
+     "cost_per_1k_eur": 5.43,
+     "listings": 325,
+     "open_after_review": 0.0,
+     "week": 3
+    },
+    {
+     "auto_share": 0.5396,
+     "category_accuracy": 0.9975,
+     "cohort": "established",
+     "cost_per_1k_eur": 7.14,
+     "listings": 808,
+     "open_after_review": 0.0,
+     "week": 4
+    },
+    {
+     "auto_share": 0.4575,
+     "category_accuracy": 0.9726,
+     "cohort": "importer",
+     "cost_per_1k_eur": 4.7,
+     "listings": 365,
+     "open_after_review": 0.0,
+     "week": 4
+    },
+    {
+     "auto_share": 0.4941,
+     "category_accuracy": 0.9991,
+     "cohort": "established",
+     "cost_per_1k_eur": 5.64,
+     "listings": 1107,
+     "open_after_review": 0.0,
+     "week": 5
+    },
+    {
+     "auto_share": 0.4725,
+     "category_accuracy": 0.9682,
+     "cohort": "importer",
+     "cost_per_1k_eur": 7.28,
+     "listings": 472,
+     "open_after_review": 0.0,
+     "week": 5
+    },
+    {
+     "auto_share": 0.5294,
+     "category_accuracy": 0.9967,
+     "cohort": "established",
+     "cost_per_1k_eur": 7.78,
+     "listings": 1496,
+     "open_after_review": 0.0,
+     "week": 6
+    },
+    {
+     "auto_share": 0.4842,
+     "category_accuracy": 0.9842,
+     "cohort": "importer",
+     "cost_per_1k_eur": 6.87,
+     "listings": 696,
+     "open_after_review": 0.0,
+     "week": 6
+    }
+   ],
+   "cascade_frozen": [
+    {
+     "auto_share": 0.5027,
+     "category_accuracy": 0.9959,
+     "cohort": "established",
+     "cost_per_1k_eur": 8.22,
+     "listings": 736,
+     "open_after_review": 0.0,
+     "week": 1
+    },
+    {
+     "auto_share": 0.5413,
+     "category_accuracy": 1.0,
+     "cohort": "established",
+     "cost_per_1k_eur": 4.9,
+     "listings": 920,
+     "open_after_review": 0.0,
+     "week": 2
+    },
+    {
+     "auto_share": 0.503,
+     "category_accuracy": 0.997,
+     "cohort": "established",
+     "cost_per_1k_eur": 6.52,
+     "listings": 664,
+     "open_after_review": 0.0,
+     "week": 3
+    },
+    {
+     "auto_share": 0.4277,
+     "category_accuracy": 0.9692,
+     "cohort": "importer",
+     "cost_per_1k_eur": 7.24,
+     "listings": 325,
+     "open_after_review": 0.0,
+     "week": 3
+    },
+    {
+     "auto_share": 0.5248,
+     "category_accuracy": 0.995,
+     "cohort": "established",
+     "cost_per_1k_eur": 7.18,
+     "listings": 808,
+     "open_after_review": 0.0,
+     "week": 4
+    },
+    {
+     "auto_share": 0.4192,
+     "category_accuracy": 0.9589,
+     "cohort": "importer",
+     "cost_per_1k_eur": 7.14,
+     "listings": 365,
+     "open_after_review": 0.0,
+     "week": 4
+    },
+    {
+     "auto_share": 0.4824,
+     "category_accuracy": 0.9964,
+     "cohort": "established",
+     "cost_per_1k_eur": 5.64,
+     "listings": 1107,
+     "open_after_review": 0.0,
+     "week": 5
+    },
+    {
+     "auto_share": 0.4301,
+     "category_accuracy": 0.9407,
+     "cohort": "importer",
+     "cost_per_1k_eur": 8.57,
+     "listings": 472,
+     "open_after_review": 0.0,
+     "week": 5
+    },
+    {
+     "auto_share": 0.5127,
+     "category_accuracy": 0.9933,
+     "cohort": "established",
+     "cost_per_1k_eur": 8.21,
+     "listings": 1496,
+     "open_after_review": 0.0,
+     "week": 6
+    },
+    {
+     "auto_share": 0.4095,
+     "category_accuracy": 0.954,
+     "cohort": "importer",
+     "cost_per_1k_eur": 10.57,
+     "listings": 696,
+     "open_after_review": 0.0,
+     "week": 6
+    }
+   ]
+  },
+  "weeks": 6
+ },
+ "claims": {
+  "claims": [
+   {
+    "checks": [
+     {
+      "lhs": 0.1807,
+      "ok": true,
+      "op": ">=",
+      "path": "compare.resolver_vs_seller_rules.findable_diff",
+      "rhs": 0.1
+     },
+     {
+      "lhs": 0.1716,
+      "ok": true,
+      "op": ">",
+      "path": "compare.resolver_vs_seller_rules.findable_ci.0",
+      "rhs": 0.0
+     }
+    ],
+    "holds": true,
+    "id": "resolver_beats_seller_rules",
+    "text": "The resolver makes more new listings fully findable (right category, every key filter value right) than the seller's own category with first-match rules, by at least 10 points, and the 95% interval excludes zero."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.1079,
+      "ok": true,
+      "op": ">",
+      "path": "compare.resolver_vs_llm_all.findable_ci.0",
+      "rhs": 0.0
+     }
+    ],
+    "holds": true,
+    "id": "resolver_beats_llm_all",
+    "text": "The resolver makes more listings fully findable than sending every listing to the LLM/VLM, and the interval excludes zero."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 210.8,
+      "ok": true,
+      "op": ">=",
+      "path": "designs.llm_all.wrong_values_per_1k",
+      "rhs": 94.0
+     }
+    ],
+    "holds": true,
+    "id": "llm_all_publishes_more_wrong_values",
+    "text": "Sending every listing to the LLM/VLM publishes at least twice as many wrong filter values per 1,000 listings as the cascade."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 6.62,
+      "ok": true,
+      "op": "<",
+      "path": "designs.cascade.cost_per_1k_eur",
+      "rhs": 8.38
+     }
+    ],
+    "holds": true,
+    "id": "cascade_cheaper_than_llm_all",
+    "text": "The cascade (small models, reader where unsure, reviewers for disagreements) costs less per 1,000 listings than the LLM/VLM on everything."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 129.8,
+      "ok": true,
+      "op": ">=",
+      "path": "designs.cascade_no_grounding.wrong_values_per_1k",
+      "rhs": 94.0
+     }
+    ],
+    "holds": true,
+    "id": "grounding_halves_wrong_values",
+    "text": "Checking every reader value against the text or photo at least halves wrong filter values compared with trusting the reader."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.992,
+      "ok": true,
+      "op": ">=",
+      "path": "designs.cascade.category_accuracy",
+      "rhs": 0.98
+     },
+     {
+      "lhs": 0.8842,
+      "ok": true,
+      "op": "<=",
+      "path": "designs.seller_rules.category_accuracy",
+      "rhs": 0.92
+     }
+    ],
+    "holds": true,
+    "id": "category_accuracy",
+    "text": "The cascade puts at least 98% of new listings in the right category; the seller's own pick manages at most 92%."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.9724,
+      "ok": true,
+      "op": ">=",
+      "path": "designs.cascade.facet_precision",
+      "rhs": 0.96
+     }
+    ],
+    "holds": true,
+    "id": "published_values_are_right",
+    "text": "At least 96% of the filter values the cascade publishes are right."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.7918,
+      "ok": true,
+      "op": ">=",
+      "path": "designs.resolver.facet_coverage",
+      "rhs": 0.7792
+     },
+     {
+      "lhs": 50.9,
+      "ok": true,
+      "op": "<=",
+      "path": "designs.resolver.wrong_values_per_1k",
+      "rhs": 57.0
+     }
+    ],
+    "holds": true,
+    "id": "matching_fills_facets",
+    "text": "Matching new listings to existing product pages adds at least 1 point of key-facet coverage and costs at most 10 wrong values per 1,000 listings."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.9197,
+      "ok": true,
+      "op": ">=",
+      "path": "matching.resolver.precision",
+      "rhs": 0.88
+     },
+     {
+      "lhs": 0.9197,
+      "ok": true,
+      "op": ">=",
+      "path": "matching.resolver.precision",
+      "rhs": 0.8382
+     }
+    ],
+    "holds": true,
+    "id": "matching_precision",
+    "text": "Merges made by the resolver are at least 88% precise (pairwise), more precise than GTIN alone."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.5507,
+      "ok": true,
+      "op": ">=",
+      "path": "matching.resolver.attached_to_existing_page",
+      "rhs": 0.445
+     }
+    ],
+    "holds": true,
+    "id": "attaches_to_existing_pages",
+    "text": "The resolver attaches at least 1.8 times as many new listings to their existing product page as GTIN matching."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 38.6,
+      "ok": true,
+      "op": "<",
+      "path": "matching.resolver.new_listings_in_mixed_clusters_per_1k",
+      "rhs": 61.5
+     },
+     {
+      "lhs": 38.6,
+      "ok": true,
+      "op": "<",
+      "path": "matching.resolver.new_listings_in_mixed_clusters_per_1k",
+      "rhs": 66.55
+     }
+    ],
+    "holds": true,
+    "id": "guard_prevents_mixed_products",
+    "text": "Fewer new listings end up in a cluster that mixes products than with GTIN matching, and less than half as many as with the same classifier without the facet and variant guards."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.0302,
+      "ok": true,
+      "op": ">=",
+      "path": "flywheel.importer_last_week_accuracy_gain",
+      "rhs": 0.01
+     }
+    ],
+    "holds": true,
+    "id": "retraining_learns_new_sellers",
+    "text": "After the bulk importers arrive, weekly retraining raises their category accuracy in the last week by at least 1 point over a frozen model."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.0586,
+      "ok": true,
+      "op": ">",
+      "path": "flywheel.importer_auto_share_gain",
+      "rhs": 0.0
+     }
+    ],
+    "holds": true,
+    "id": "retraining_lowers_escalation",
+    "text": "Weekly retraining handles more of the importers' listings without the reader or a person in the last two weeks than a frozen model."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.14,
+      "ok": true,
+      "op": "<=",
+      "path": "designs.cascade.review_hours_per_1k",
+      "rhs": 0.5
+     }
+    ],
+    "holds": true,
+    "id": "few_reviewer_hours",
+    "text": "The cascade needs at most half an hour of reviewer time per 1,000 new listings."
+   },
+   {
+    "checks": [
+     {
+      "lhs": 0.622,
+      "ok": true,
+      "op": ">",
+      "path": "sensitivity.stronger_reader.cascade.findable_share",
+      "rhs": 0.5915
+     },
+     {
+      "lhs": 0.6158,
+      "ok": true,
+      "op": ">",
+      "path": "sensitivity.weaker_reader.cascade.findable_share",
+      "rhs": 0.4877
+     },
+     {
+      "lhs": 42.6,
+      "ok": true,
+      "op": "<",
+      "path": "sensitivity.stronger_reader.cascade.wrong_values_per_1k",
+      "rhs": 97.5
+     }
+    ],
+    "holds": true,
+    "id": "cascade_robust_to_reader",
+    "text": "With a stronger or a weaker reader, the cascade still makes more listings findable, with fewer wrong values, than the reader on everything."
+   }
+  ],
+  "held": 15,
+  "split": "dev",
+  "total": 15
+ },
+ "examples": [
+  {
+   "title": "BRIKOR AKKU-BS BR-21N6 12V 5000MAH VERDE ALTA QUALITA",
+   "description": "",
+   "seller_category": "cordless_drill",
+   "language": "it",
+   "truth": {
+    "category": "cordless_drill",
+    "facets": {
+     "voltage_v": 12,
+     "battery_ah": 5.0,
+     "chuck_mm": 10,
+     "torque_nm": 30,
+     "colour": "green"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "cordless_drill",
+     "confidence": 0.66,
+     "runner_up": "impact_driver",
+     "seller_category_agrees": true
+    },
+    "facets": {
+     "voltage_v": {
+      "value": 12,
+      "confidence": 0.986,
+      "source": "small_model",
+      "evidence": [
+       "12v"
+      ],
+      "note": null
+     },
+     "battery_ah": {
+      "value": 5.0,
+      "confidence": 0.993,
+      "source": "small_model",
+      "evidence": [
+       "5000mah"
+      ],
+      "note": null
+     }
+    },
+    "open": [],
+    "missing": [],
+    "route": "needs_reader"
+   }
+  },
+  {
+   "title": "Kraftmann visseuse impact KR-38Y6 10,8V 2,0Ah 110Nm avec 2 batteries et chargeur",
+   "description": "",
+   "seller_category": "cordless_drill",
+   "language": "fr",
+   "truth": {
+    "category": "impact_driver",
+    "facets": {
+     "voltage_v": 10.8,
+     "battery_ah": 2.0,
+     "torque_nm": 110,
+     "colour": "blue"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "impact_driver",
+     "confidence": 0.875,
+     "runner_up": "cordless_drill",
+     "seller_category_agrees": false
+    },
+    "facets": {
+     "voltage_v": {
+      "value": 10.8,
+      "confidence": 0.995,
+      "source": "small_model",
+      "evidence": [
+       "10,8v"
+      ],
+      "note": null
+     },
+     "battery_ah": {
+      "value": 2.0,
+      "confidence": 0.995,
+      "source": "small_model",
+      "evidence": [
+       "2,0ah"
+      ],
+      "note": null
+     },
+     "torque_nm": {
+      "value": 110,
+      "confidence": 0.995,
+      "source": "small_model",
+      "evidence": [
+       "110nm"
+      ],
+      "note": null
+     }
+    },
+    "open": [],
+    "missing": [],
+    "route": "publish"
+   }
+  },
+  {
+   "title": "Ferrona radial FE-49S5 2000W 230mm profesional",
+   "description": "Velocidad: 6600 tr/min | Potencia: 2kW",
+   "seller_category": "angle_grinder",
+   "language": "es",
+   "truth": {
+    "category": "angle_grinder",
+    "facets": {
+     "power_w": 2000,
+     "disc_mm": 230,
+     "colour": "yellow"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "angle_grinder",
+     "confidence": 0.933,
+     "runner_up": "circular_saw",
+     "seller_category_agrees": true
+    },
+    "facets": {
+     "power_w": {
+      "value": 2000,
+      "confidence": 1.0,
+      "source": "small_model",
+      "evidence": [
+       "2000w",
+       "2kw"
+      ],
+      "note": null
+     },
+     "disc_mm": {
+      "value": 230,
+      "confidence": 0.975,
+      "source": "small_model",
+      "evidence": [
+       "230mm"
+      ],
+      "note": null
+     }
+    },
+    "open": [],
+    "missing": [],
+    "route": "publish"
+   }
+  },
+  {
+   "title": "Kraftmann scie circulaire 1,2kW",
+   "description": "Puissance: 1,2kW | Lame: 165mm",
+   "seller_category": "circular_saw",
+   "language": "fr",
+   "truth": {
+    "category": "circular_saw",
+    "facets": {
+     "power_w": 1200,
+     "blade_mm": 165
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "circular_saw",
+     "confidence": 0.994,
+     "runner_up": "jigsaw",
+     "seller_category_agrees": true
+    },
+    "facets": {
+     "power_w": {
+      "value": 1200,
+      "confidence": 1.0,
+      "source": "small_model",
+      "evidence": [
+       "1,2kw",
+       "1,2kw"
+      ],
+      "note": null
+     },
+     "blade_mm": {
+      "value": 165,
+      "confidence": 0.999,
+      "source": "small_model",
+      "evidence": [
+       "165mm"
+      ],
+      "note": null
+     }
+    },
+    "open": [],
+    "missing": [],
+    "route": "publish"
+   }
+  },
+  {
+   "title": "BRIKOR SIERRA DE CALAR BR-84A2 650W GARANTIA 2 ANOS",
+   "description": "",
+   "seller_category": "circular_saw",
+   "language": "es",
+   "truth": {
+    "category": "jigsaw",
+    "facets": {
+     "power_w": 650,
+     "colour": "blue"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "circular_saw",
+     "confidence": 0.452,
+     "runner_up": "jigsaw",
+     "seller_category_agrees": true
+    },
+    "facets": {},
+    "open": [],
+    "missing": [
+     "power_w",
+     "blade_mm"
+    ],
+    "route": "needs_reader"
+   }
+  },
+  {
+   "title": "Precisa Schlosserhammer guenstig",
+   "description": "",
+   "seller_category": "hammer",
+   "language": "de",
+   "truth": {
+    "category": "hammer",
+    "facets": {
+     "weight_g": 800,
+     "material": "fibreglass"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "hammer",
+     "confidence": 0.971,
+     "runner_up": "tape_measure",
+     "seller_category_agrees": true
+    },
+    "facets": {},
+    "open": [],
+    "missing": [
+     "weight_g"
+    ],
+    "route": "publish"
+   }
+  },
+  {
+   "title": "Precisa livella a bolla PR-35N3",
+   "description": "",
+   "seller_category": "spirit_level",
+   "language": "it",
+   "truth": {
+    "category": "spirit_level",
+    "facets": {
+     "length_mm": 1200,
+     "colour": "red"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "spirit_level",
+     "confidence": 0.98,
+     "runner_up": "tape_measure",
+     "seller_category_agrees": true
+    },
+    "facets": {},
+    "open": [],
+    "missing": [
+     "length_mm"
+    ],
+    "route": "publish"
+   }
+  },
+  {
+   "title": "FERRONA RM FE-36K7 10M",
+   "description": "",
+   "seller_category": "tape_measure",
+   "language": "es",
+   "truth": {
+    "category": "tape_measure",
+    "facets": {
+     "length_mm": 10000
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "tape_measure",
+     "confidence": 0.904,
+     "runner_up": "spirit_level",
+     "seller_category_agrees": true
+    },
+    "facets": {
+     "length_mm": {
+      "value": 10000,
+      "confidence": 0.991,
+      "source": "small_model",
+      "evidence": [
+       "10m"
+      ],
+      "note": null
+     }
+    },
+    "open": [],
+    "missing": [],
+    "route": "publish"
+   }
+  },
+  {
+   "title": "Stahlwerk vis agglomere ST-73E4 3x16mm garantie 2 ans",
+   "description": "",
+   "seller_category": "wood_screw",
+   "language": "fr",
+   "truth": {
+    "category": "wood_screw",
+    "facets": {
+     "diameter_mm": 3.0,
+     "length_mm": 16,
+     "pieces": 200,
+     "material": "zinc_plated"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "wood_screw",
+     "confidence": 0.981,
+     "runner_up": "wall_plug",
+     "seller_category_agrees": true
+    },
+    "facets": {
+     "diameter_mm": {
+      "value": 3.0,
+      "confidence": 0.98,
+      "source": "small_model",
+      "evidence": [
+       "3x16mm",
+       "3x16mm"
+      ],
+      "note": null
+     },
+     "length_mm": {
+      "value": 16,
+      "confidence": 0.967,
+      "source": "small_model",
+      "evidence": [
+       "3x16mm",
+       "3x16mm"
+      ],
+      "note": null
+     }
+    },
+    "open": [
+     {
+      "facet": "material",
+      "best_guess": null,
+      "confidence": 0.0,
+      "evidence": []
+     }
+    ],
+    "missing": [
+     "pieces"
+    ],
+    "route": "needs_reader"
+   }
+  },
+  {
+   "title": "VISSA DUEB VI-67H6 5X60 100 UDS PARA TORNILLO 4 MM GARANTIA 2 ANOS",
+   "description": "",
+   "seller_category": "wall_plug",
+   "language": "es",
+   "truth": {
+    "category": "wall_plug",
+    "facets": {
+     "diameter_mm": 5.0,
+     "length_mm": 60,
+     "pieces": 100
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "wall_plug",
+     "confidence": 0.845,
+     "runner_up": "wood_screw",
+     "seller_category_agrees": true
+    },
+    "facets": {
+     "diameter_mm": {
+      "value": 5.0,
+      "confidence": 0.867,
+      "source": "small_model",
+      "evidence": [
+       "5x60 ",
+       "5x60 ",
+       "4 mm"
+      ],
+      "note": null
+     },
+     "pieces": {
+      "value": 100,
+      "confidence": 0.997,
+      "source": "small_model",
+      "evidence": [
+       "100 uds"
+      ],
+      "note": null
+     }
+    },
+    "open": [],
+    "missing": [],
+    "route": "publish"
+   }
+  },
+  {
+   "title": "ANCORA SKS DIN933 M10X80 CAJA DE 25 ZINCADO",
+   "description": "",
+   "seller_category": "wood_screw",
+   "language": "es",
+   "truth": {
+    "category": "bolt",
+    "facets": {
+     "thread_m": 10,
+     "length_mm": 80,
+     "pieces": 25,
+     "material": "zinc_plated"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "wood_screw",
+     "confidence": 0.476,
+     "runner_up": "bolt",
+     "seller_category_agrees": true
+    },
+    "facets": {
+     "length_mm": {
+      "value": 80,
+      "confidence": 0.987,
+      "source": "small_model",
+      "evidence": [
+       "m10x80"
+      ],
+      "note": null
+     },
+     "material": {
+      "value": "zinc_plated",
+      "confidence": 0.9,
+      "source": "small_model",
+      "evidence": [
+       "zincado"
+      ],
+      "note": null
+     }
+    },
+    "open": [],
+    "missing": [
+     "diameter_mm",
+     "pieces"
+    ],
+    "route": "needs_reader"
+   }
+  },
+  {
+   "title": "Aquelle grifo monomando laton",
+   "description": "",
+   "seller_category": "mixer_tap",
+   "language": "es",
+   "truth": {
+    "category": "mixer_tap",
+    "facets": {
+     "colour": "black",
+     "material": "brass"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "mixer_tap",
+     "confidence": 0.984,
+     "runner_up": "shower_head",
+     "seller_category_agrees": true
+    },
+    "facets": {},
+    "open": [
+     {
+      "facet": "colour",
+      "best_guess": null,
+      "confidence": 0.0,
+      "evidence": []
+     }
+    ],
+    "missing": [],
+    "route": "needs_reader"
+   }
+  },
+  {
+   "title": "Aquelle tuyau PVC evacuation AQ-70J8-K2 Ø50",
+   "description": "Longueur: 2 m",
+   "seller_category": "pvc_pipe",
+   "language": "fr",
+   "truth": {
+    "category": "pvc_pipe",
+    "facets": {
+     "diameter_mm": 50,
+     "length_mm": 2000
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "pvc_pipe",
+     "confidence": 0.987,
+     "runner_up": "garden_hose",
+     "seller_category_agrees": true
+    },
+    "facets": {
+     "diameter_mm": {
+      "value": 50,
+      "confidence": 1.0,
+      "source": "small_model",
+      "evidence": [
+       "o 50",
+       "2 m"
+      ],
+      "note": null
+     },
+     "length_mm": {
+      "value": 2000,
+      "confidence": 0.989,
+      "source": "small_model",
+      "evidence": [
+       "o 50",
+       "2 m"
+      ],
+      "note": null
+     }
+    },
+    "open": [],
+    "missing": [],
+    "route": "publish"
+   }
+  },
+  {
+   "title": "Aquelle Regenbrause 300mm",
+   "description": "",
+   "seller_category": "shower_head",
+   "language": "de",
+   "truth": {
+    "category": "shower_head",
+    "facets": {
+     "diameter_mm": 300,
+     "colour": "black"
+    }
+   },
+   "resolved": {
+    "category": {
+     "code": "shower_head",
+     "confidence": 0.98,
+     "runner_up": "mixer_tap",
+     "seller_category_agrees": true
+    },
+    "facets": {
+     "diameter_mm": {
+      "value": 300,
+      "confidence": 0.981,
+      "source": "small_model",
+      "evidence": [
+       "300mm"
+      ],
+      "note": null
+     }
+    },
+    "open": [
+     {
+      "facet": "colour",
+      "best_guess": null,
+      "confidence": 0.0,
+      "evidence": []
+     }
+    ],
+    "missing": [],
+    "route": "needs_reader"
+   }
+  }
+ ]
+}
