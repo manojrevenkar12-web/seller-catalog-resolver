@@ -27,7 +27,8 @@ reproduce:
   script:
     - pip install -e ".[dev]"
     - cp results/dev.json /tmp/dev.json && scr dev
-    - python -c "import json; a=json.load(open('/tmp/dev.json')); b=json.load(open('results/dev.json')); assert a['designs']['resolver']['findable_share']==b['designs']['resolver']['findable_share']"
+    - python -c "import json; a=json.load(open('/tmp/dev.json')); b=json.load(open('results/dev.json')); assert abs(a['designs']['resolver']['findable_share']-b['designs']['resolver']['findable_share'])<=0.005"
+    - scr claims
 
 dashboard:
   stage: test
