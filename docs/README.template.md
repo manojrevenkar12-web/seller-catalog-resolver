@@ -93,6 +93,16 @@ After grounding, people are needed for disagreements only ({{hours_rev}} h per 1
 
 A stronger LLM narrows the gap but does not close it: an LLM still invents values that are not in the listing, and only a check against the text catches them.
 
+### Dashboard
+
+`cd dashboard && npm ci && npm run dev` opens the same numbers, plus resolved example listings with their evidence highlighted.
+
+| One listing at a time | Designs compared |
+|---|---|
+| ![Listings view](docs/screens/listings.png) | ![Designs view](docs/screens/designs.png) |
+| **Duplicate offers** | **Weeks and claims** |
+| ![Matching view](docs/screens/matching.png) | ![Weekly view](docs/screens/weekly.png) |
+
 ## How it works
 
 ```mermaid

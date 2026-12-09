@@ -70,7 +70,8 @@ function Card({ ex }: { ex: Example }) {
             );
           })}
         </ul>
-        <p className="route">Route: <b>{r.route === "publish" ? "publish now" : "LLM reader, then publish what it can ground"}</b></p>
+        <p className="route">Next: <b>{r.route === "publish" ? "publish now" : "LLM reader, then publish what it can ground"}</b>
+          {r.missing.length > 0 && <>; ask the seller for {r.missing.map((m) => (FACET_LABEL[m] ?? m).toLowerCase()).join(", ")}</>}</p>
       </div>
     </article>
   );

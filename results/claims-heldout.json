@@ -1,0 +1,266 @@
+{
+ "claims": [
+  {
+   "checks": [
+    {
+     "lhs": 0.1761,
+     "ok": true,
+     "op": ">=",
+     "path": "compare.resolver_vs_seller_rules.findable_diff",
+     "rhs": 0.1
+    },
+    {
+     "lhs": 0.1677,
+     "ok": true,
+     "op": ">",
+     "path": "compare.resolver_vs_seller_rules.findable_ci.0",
+     "rhs": 0.0
+    }
+   ],
+   "holds": true,
+   "id": "resolver_beats_seller_rules",
+   "text": "The resolver makes more new listings fully findable (right category, every key filter value right) than the seller's own category with first-match rules, by at least 10 points, and the 95% interval excludes zero."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.0977,
+     "ok": true,
+     "op": ">",
+     "path": "compare.resolver_vs_llm_all.findable_ci.0",
+     "rhs": 0.0
+    }
+   ],
+   "holds": true,
+   "id": "resolver_beats_llm_all",
+   "text": "The resolver makes more listings fully findable than sending every listing to the LLM/VLM, and the interval excludes zero."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 206.8,
+     "ok": true,
+     "op": ">=",
+     "path": "designs.llm_all.wrong_values_per_1k",
+     "rhs": 101.8
+    }
+   ],
+   "holds": true,
+   "id": "llm_all_publishes_more_wrong_values",
+   "text": "Sending every listing to the LLM/VLM publishes at least twice as many wrong filter values per 1,000 listings as the cascade."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 6.17,
+     "ok": true,
+     "op": "<",
+     "path": "designs.cascade.cost_per_1k_eur",
+     "rhs": 8.95
+    }
+   ],
+   "holds": true,
+   "id": "cascade_cheaper_than_llm_all",
+   "text": "The cascade (small models, reader where unsure, reviewers for disagreements) costs less per 1,000 listings than the LLM/VLM on everything."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 121.8,
+     "ok": true,
+     "op": ">=",
+     "path": "designs.cascade_no_grounding.wrong_values_per_1k",
+     "rhs": 101.8
+    }
+   ],
+   "holds": true,
+   "id": "grounding_halves_wrong_values",
+   "text": "Checking every reader value against the text or photo at least halves wrong filter values compared with trusting the reader."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.993,
+     "ok": true,
+     "op": ">=",
+     "path": "designs.cascade.category_accuracy",
+     "rhs": 0.98
+    },
+    {
+     "lhs": 0.8939,
+     "ok": true,
+     "op": "<=",
+     "path": "designs.seller_rules.category_accuracy",
+     "rhs": 0.92
+    }
+   ],
+   "holds": true,
+   "id": "category_accuracy",
+   "text": "The cascade puts at least 98% of new listings in the right category; the seller's own pick manages at most 92%."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.9712,
+     "ok": true,
+     "op": ">=",
+     "path": "designs.cascade.facet_precision",
+     "rhs": 0.96
+    }
+   ],
+   "holds": true,
+   "id": "published_values_are_right",
+   "text": "At least 96% of the filter values the cascade publishes are right."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.8104,
+     "ok": true,
+     "op": ">=",
+     "path": "designs.resolver.facet_coverage",
+     "rhs": 0.8046
+    },
+    {
+     "lhs": 55.0,
+     "ok": true,
+     "op": "<=",
+     "path": "designs.resolver.wrong_values_per_1k",
+     "rhs": 60.9
+    }
+   ],
+   "holds": true,
+   "id": "matching_fills_facets",
+   "text": "Matching new listings to existing product pages adds at least 1 point of key-facet coverage and costs at most 10 wrong values per 1,000 listings."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.9061,
+     "ok": true,
+     "op": ">=",
+     "path": "matching.resolver.precision",
+     "rhs": 0.88
+    },
+    {
+     "lhs": 0.9061,
+     "ok": true,
+     "op": ">=",
+     "path": "matching.resolver.precision",
+     "rhs": 0.8074
+    }
+   ],
+   "holds": true,
+   "id": "matching_precision",
+   "text": "Merges made by the resolver are at least 88% precise (pairwise), more precise than GTIN alone."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.5386,
+     "ok": true,
+     "op": ">=",
+     "path": "matching.resolver.attached_to_existing_page",
+     "rhs": 0.4367
+    }
+   ],
+   "holds": true,
+   "id": "attaches_to_existing_pages",
+   "text": "The resolver attaches at least 1.8 times as many new listings to their existing product page as GTIN matching."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 41.2,
+     "ok": true,
+     "op": "<",
+     "path": "matching.resolver.new_listings_in_mixed_clusters_per_1k",
+     "rhs": 65.0
+    },
+    {
+     "lhs": 41.2,
+     "ok": true,
+     "op": "<",
+     "path": "matching.resolver.new_listings_in_mixed_clusters_per_1k",
+     "rhs": 77.0
+    }
+   ],
+   "holds": true,
+   "id": "guard_prevents_mixed_products",
+   "text": "Fewer new listings end up in a cluster that mixes products than with GTIN matching, and less than half as many as with the same classifier without the facet and variant guards."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.0163,
+     "ok": true,
+     "op": ">=",
+     "path": "flywheel.importer_last_week_accuracy_gain",
+     "rhs": 0.01
+    }
+   ],
+   "holds": true,
+   "id": "retraining_learns_new_sellers",
+   "text": "After the bulk importers arrive, weekly retraining raises their category accuracy in the last week by at least 1 point over a frozen model."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.0726,
+     "ok": true,
+     "op": ">",
+     "path": "flywheel.importer_auto_share_gain",
+     "rhs": 0.0
+    }
+   ],
+   "holds": true,
+   "id": "retraining_lowers_escalation",
+   "text": "Weekly retraining handles more of the importers' listings without the reader or a person in the last two weeks than a frozen model."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.12,
+     "ok": true,
+     "op": "<=",
+     "path": "designs.cascade.review_hours_per_1k",
+     "rhs": 0.5
+    }
+   ],
+   "holds": true,
+   "id": "few_reviewer_hours",
+   "text": "The cascade needs at most half an hour of reviewer time per 1,000 new listings."
+  },
+  {
+   "checks": [
+    {
+     "lhs": 0.6574,
+     "ok": true,
+     "op": ">",
+     "path": "sensitivity.stronger_reader.cascade.findable_share",
+     "rhs": 0.6285
+    },
+    {
+     "lhs": 0.6521,
+     "ok": true,
+     "op": ">",
+     "path": "sensitivity.weaker_reader.cascade.findable_share",
+     "rhs": 0.5257
+    },
+    {
+     "lhs": 46.5,
+     "ok": true,
+     "op": "<",
+     "path": "sensitivity.stronger_reader.cascade.wrong_values_per_1k",
+     "rhs": 96.4
+    }
+   ],
+   "holds": true,
+   "id": "cascade_robust_to_reader",
+   "text": "With a stronger or a weaker reader, the cascade still makes more listings findable, with fewer wrong values, than the reader on everything."
+  }
+ ],
+ "held": 15,
+ "split": "heldout",
+ "total": 15
+}

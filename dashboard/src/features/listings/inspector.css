@@ -29,7 +29,7 @@ mark { background: var(--marker); color: var(--ink); border-radius: 2px; padding
 .f-open .f-value { color: var(--src-reviewer); }
 .f-missing .f-value { color: var(--muted); }
 .f-bad .f-value { color: var(--brick); }
-.src { font-style: normal; font-size: 0.8rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--paper); }
+.src { white-space: nowrap; font-style: normal; font-size: 0.8rem; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--paper); }
 .src-small_model { color: var(--src-small); background: var(--teal-soft); }
 .src-reader { color: var(--src-reader); background: #e3e7f6; }
 .src-photo { color: var(--src-photo); background: #ece5f6; }

@@ -1,0 +1,529 @@
+{
+ "compare": {
+  "cascade_vs_llm_all": {
+   "findable_ci": [
+    0.0724,
+    0.0853
+   ],
+   "findable_diff": 0.0787
+  },
+  "resolver_vs_cascade": {
+   "findable_ci": [
+    0.0224,
+    0.0299
+   ],
+   "findable_diff": 0.0261,
+   "wrong_per_1k_ci": [
+    2.2,
+    6.1
+   ],
+   "wrong_per_1k_diff": 4.1
+  },
+  "resolver_vs_llm_all": {
+   "findable_ci": [
+    0.0977,
+    0.1118
+   ],
+   "findable_diff": 0.1048,
+   "wrong_per_1k_ci": [
+    -162.0,
+    -141.9
+   ],
+   "wrong_per_1k_diff": -151.8
+  },
+  "resolver_vs_seller_rules": {
+   "findable_ci": [
+    0.1677,
+    0.1849
+   ],
+   "findable_diff": 0.1761,
+   "wrong_per_1k_ci": [
+    -92.9,
+    -74.1
+   ],
+   "wrong_per_1k_diff": -83.5
+  },
+  "resolver_vs_small_only": {
+   "findable_ci": [
+    0.1085,
+    0.1235
+   ],
+   "findable_diff": 0.1158,
+   "wrong_per_1k_ci": [
+    -16.1,
+    -4.5
+   ],
+   "wrong_per_1k_diff": -10.3
+  }
+ },
+ "designs": {
+  "cascade": {
+   "category_accuracy": 0.993,
+   "cost_per_1k_eur": 6.17,
+   "facet_coverage": 0.7946,
+   "facet_precision": 0.9712,
+   "findable_share": 0.6545,
+   "listings": 7597,
+   "missing_per_1k": 387.0,
+   "reader_share": 0.4651,
+   "review_hours_per_1k": 0.12,
+   "reviewed_share": 0.0122,
+   "vision_share": 0.1104,
+   "wrong_values_per_1k": 50.9
+  },
+  "cascade_frozen": {
+   "category_accuracy": 0.9895,
+   "cost_per_1k_eur": 6.86,
+   "facet_coverage": 0.7914,
+   "facet_precision": 0.9693,
+   "findable_share": 0.6521,
+   "listings": 7597,
+   "missing_per_1k": 389.5,
+   "reader_share": 0.4895,
+   "review_hours_per_1k": 0.14,
+   "reviewed_share": 0.0143,
+   "vision_share": 0.1103,
+   "wrong_values_per_1k": 54.1
+  },
+  "cascade_no_grounding": {
+   "category_accuracy": 0.993,
+   "cost_per_1k_eur": 5.97,
+   "facet_coverage": 0.7955,
+   "facet_precision": 0.9338,
+   "findable_share": 0.656,
+   "listings": 7597,
+   "missing_per_1k": 314.6,
+   "reader_share": 0.4653,
+   "review_hours_per_1k": 0.11,
+   "reviewed_share": 0.0116,
+   "vision_share": 0.1104,
+   "wrong_values_per_1k": 121.8
+  },
+  "cascade_no_reviewers": {
+   "category_accuracy": 0.9893,
+   "cost_per_1k_eur": 2.62,
+   "facet_coverage": 0.7894,
+   "facet_precision": 0.9696,
+   "findable_share": 0.6489,
+   "listings": 7597,
+   "missing_per_1k": 389.5,
+   "reader_share": 0.4895,
+   "review_hours_per_1k": 0.0,
+   "reviewed_share": 0.0,
+   "vision_share": 0.1103,
+   "wrong_values_per_1k": 53.4
+  },
+  "llm_all": {
+   "category_accuracy": 0.9385,
+   "cost_per_1k_eur": 8.95,
+   "facet_coverage": 0.7236,
+   "facet_precision": 0.8832,
+   "findable_share": 0.5758,
+   "listings": 7597,
+   "missing_per_1k": 0.0,
+   "reader_share": 1.0,
+   "review_hours_per_1k": 0.0,
+   "reviewed_share": 0.0,
+   "vision_share": 0.6817,
+   "wrong_values_per_1k": 206.8
+  },
+  "resolver": {
+   "category_accuracy": 0.993,
+   "cost_per_1k_eur": 50.0,
+   "facet_coverage": 0.8104,
+   "facet_precision": 0.9695,
+   "facets_corrected": 27,
+   "facets_filled": 290,
+   "findable_share": 0.6805,
+   "listings": 7597,
+   "reader_share": 0.4651,
+   "review_hours_per_1k": 1.58,
+   "reviewed_share": 0.0122,
+   "vision_share": 0.1104,
+   "wrong_values_per_1k": 55.0
+  },
+  "seller_rules": {
+   "category_accuracy": 0.8939,
+   "cost_per_1k_eur": 0.0,
+   "facet_coverage": 0.6556,
+   "facet_precision": 0.9109,
+   "findable_share": 0.5044,
+   "listings": 7597,
+   "missing_per_1k": 0.0,
+   "reader_share": 0.0,
+   "review_hours_per_1k": 0.0,
+   "reviewed_share": 0.0,
+   "vision_share": 0.0,
+   "wrong_values_per_1k": 138.5
+  },
+  "small_only": {
+   "category_accuracy": 0.9697,
+   "cost_per_1k_eur": 0.02,
+   "facet_coverage": 0.7238,
+   "facet_precision": 0.9599,
+   "findable_share": 0.5647,
+   "listings": 7597,
+   "missing_per_1k": 0.0,
+   "reader_share": 0.0,
+   "review_hours_per_1k": 0.0,
+   "reviewed_share": 0.0,
+   "vision_share": 0.0,
+   "wrong_values_per_1k": 65.3
+  }
+ },
+ "flywheel": {
+  "importer_auto_share_gain": 0.0726,
+  "importer_auto_share_last_two_weeks": {
+   "cascade": 0.5014,
+   "cascade_frozen": 0.4289
+  },
+  "importer_last_week_accuracy": {
+   "cascade": 0.9896,
+   "cascade_frozen": 0.9733
+  },
+  "importer_last_week_accuracy_gain": 0.0163
+ },
+ "history_listings": 4051,
+ "languages": [
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "listings": 11648,
+ "matching": {
+  "classifier": {
+   "attached_to_existing_page": 0.4558,
+   "attached_when_identifiable": 0.6075,
+   "blocked_by_guard": 0,
+   "candidate_pairs": 62084,
+   "held_as_variant": 0,
+   "listings_corrected": 0,
+   "missed_pairs": 4547,
+   "new_listings_in_mixed_clusters_per_1k": 154.0,
+   "pairs_reviewed": 0,
+   "precision": 0.7424,
+   "recall": 0.4905,
+   "review_hours": 0.0,
+   "wrong_pairs": 1519
+  },
+  "gtin_only": {
+   "attached_to_existing_page": 0.2426,
+   "attached_when_identifiable": 0.3458,
+   "blocked_by_guard": 0,
+   "candidate_pairs": 62084,
+   "held_as_variant": 0,
+   "listings_corrected": 0,
+   "missed_pairs": 6882,
+   "new_listings_in_mixed_clusters_per_1k": 65.0,
+   "pairs_reviewed": 0,
+   "precision": 0.8074,
+   "recall": 0.2288,
+   "review_hours": 0.0,
+   "wrong_pairs": 487
+  },
+  "resolver": {
+   "attached_to_existing_page": 0.5386,
+   "attached_when_identifiable": 0.7019,
+   "blocked_by_guard": 1168,
+   "candidate_pairs": 62084,
+   "held_as_variant": 951,
+   "listings_corrected": 84,
+   "missed_pairs": 3983,
+   "new_listings_in_mixed_clusters_per_1k": 41.2,
+   "pairs_reviewed": 2659,
+   "precision": 0.9061,
+   "recall": 0.5537,
+   "review_hours": 11.1,
+   "wrong_pairs": 512
+  },
+  "title_similarity": {
+   "attached_to_existing_page": 0.0127,
+   "attached_when_identifiable": 0.0148,
+   "blocked_by_guard": 0,
+   "candidate_pairs": 62084,
+   "held_as_variant": 0,
+   "listings_corrected": 0,
+   "missed_pairs": 8627,
+   "new_listings_in_mixed_clusters_per_1k": 246.4,
+   "pairs_reviewed": 0,
+   "precision": 0.0108,
+   "recall": 0.0333,
+   "review_hours": 0.0,
+   "wrong_pairs": 27189
+  }
+ },
+ "products": 5606,
+ "readable_share": 0.6664,
+ "seconds": 235.1,
+ "seed": 6161,
+ "sellers": 290,
+ "sensitivity": {
+  "stronger_reader": {
+   "cascade": {
+    "cost_per_1k_eur": 5.55,
+    "findable_share": 0.6574,
+    "wrong_values_per_1k": 46.5
+   },
+   "llm_all": {
+    "cost_per_1k_eur": 8.95,
+    "findable_share": 0.6285,
+    "wrong_values_per_1k": 96.4
+   }
+  },
+  "weaker_reader": {
+   "cascade": {
+    "cost_per_1k_eur": 6.75,
+    "findable_share": 0.6521,
+    "wrong_values_per_1k": 54.0
+   },
+   "llm_all": {
+    "cost_per_1k_eur": 8.95,
+    "findable_share": 0.5257,
+    "wrong_values_per_1k": 303.5
+   }
+  }
+ },
+ "stream_listings": 7597,
+ "sweep": {
+  "0": {
+   "category_accuracy": 0.9933,
+   "cost_per_1k_eur": 2.54,
+   "facet_coverage": 0.7932,
+   "facet_precision": 0.9713,
+   "findable_share": 0.6522,
+   "listings": 7597,
+   "review_hours_per_1k": 0.0,
+   "wrong_values_per_1k": 50.5
+  },
+  "1": {
+   "category_accuracy": 0.993,
+   "cost_per_1k_eur": 6.17,
+   "facet_coverage": 0.7946,
+   "facet_precision": 0.9712,
+   "findable_share": 0.6545,
+   "listings": 7597,
+   "review_hours_per_1k": 0.12,
+   "wrong_values_per_1k": 50.9
+  },
+  "2": {
+   "category_accuracy": 0.993,
+   "cost_per_1k_eur": 6.17,
+   "facet_coverage": 0.7946,
+   "facet_precision": 0.9712,
+   "findable_share": 0.6545,
+   "listings": 7597,
+   "review_hours_per_1k": 0.12,
+   "wrong_values_per_1k": 50.9
+  },
+  "45": {
+   "category_accuracy": 0.993,
+   "cost_per_1k_eur": 6.17,
+   "facet_coverage": 0.7946,
+   "facet_precision": 0.9712,
+   "findable_share": 0.6545,
+   "listings": 7597,
+   "review_hours_per_1k": 0.12,
+   "wrong_values_per_1k": 50.9
+  },
+  "5": {
+   "category_accuracy": 0.993,
+   "cost_per_1k_eur": 6.17,
+   "facet_coverage": 0.7946,
+   "facet_precision": 0.9712,
+   "findable_share": 0.6545,
+   "listings": 7597,
+   "review_hours_per_1k": 0.12,
+   "wrong_values_per_1k": 50.9
+  }
+ },
+ "wave_week": 3,
+ "weekly": {
+  "cascade": [
+   {
+    "auto_share": 0.5566,
+    "category_accuracy": 0.9987,
+    "cohort": "established",
+    "cost_per_1k_eur": 7.23,
+    "listings": 751,
+    "open_after_review": 0.0,
+    "week": 1
+   },
+   {
+    "auto_share": 0.5568,
+    "category_accuracy": 0.9989,
+    "cohort": "established",
+    "cost_per_1k_eur": 5.12,
+    "listings": 898,
+    "open_after_review": 0.0,
+    "week": 2
+   },
+   {
+    "auto_share": 0.5512,
+    "category_accuracy": 0.9958,
+    "cohort": "established",
+    "cost_per_1k_eur": 7.0,
+    "listings": 713,
+    "open_after_review": 0.0,
+    "week": 3
+   },
+   {
+    "auto_share": 0.4204,
+    "category_accuracy": 0.9586,
+    "cohort": "importer",
+    "cost_per_1k_eur": 5.81,
+    "listings": 314,
+    "open_after_review": 0.0,
+    "week": 3
+   },
+   {
+    "auto_share": 0.5682,
+    "category_accuracy": 0.9987,
+    "cohort": "established",
+    "cost_per_1k_eur": 7.25,
+    "listings": 792,
+    "open_after_review": 0.0,
+    "week": 4
+   },
+   {
+    "auto_share": 0.4178,
+    "category_accuracy": 0.9721,
+    "cohort": "importer",
+    "cost_per_1k_eur": 7.39,
+    "listings": 359,
+    "open_after_review": 0.0,
+    "week": 4
+   },
+   {
+    "auto_share": 0.5611,
+    "category_accuracy": 0.9962,
+    "cohort": "established",
+    "cost_per_1k_eur": 5.53,
+    "listings": 1055,
+    "open_after_review": 0.0,
+    "week": 5
+   },
+   {
+    "auto_share": 0.4857,
+    "category_accuracy": 0.9823,
+    "cohort": "importer",
+    "cost_per_1k_eur": 3.54,
+    "listings": 453,
+    "open_after_review": 0.0,
+    "week": 5
+   },
+   {
+    "auto_share": 0.5419,
+    "category_accuracy": 0.9969,
+    "cohort": "established",
+    "cost_per_1k_eur": 6.65,
+    "listings": 1589,
+    "open_after_review": 0.0,
+    "week": 6
+   },
+   {
+    "auto_share": 0.5171,
+    "category_accuracy": 0.9896,
+    "cohort": "importer",
+    "cost_per_1k_eur": 5.39,
+    "listings": 673,
+    "open_after_review": 0.0,
+    "week": 6
+   }
+  ],
+  "cascade_frozen": [
+   {
+    "auto_share": 0.5566,
+    "category_accuracy": 0.9987,
+    "cohort": "established",
+    "cost_per_1k_eur": 7.23,
+    "listings": 751,
+    "open_after_review": 0.0,
+    "week": 1
+   },
+   {
+    "auto_share": 0.5501,
+    "category_accuracy": 0.9989,
+    "cohort": "established",
+    "cost_per_1k_eur": 5.14,
+    "listings": 898,
+    "open_after_review": 0.0,
+    "week": 2
+   },
+   {
+    "auto_share": 0.5414,
+    "category_accuracy": 0.9958,
+    "cohort": "established",
+    "cost_per_1k_eur": 7.04,
+    "listings": 713,
+    "open_after_review": 0.0,
+    "week": 3
+   },
+   {
+    "auto_share": 0.4045,
+    "category_accuracy": 0.9554,
+    "cohort": "importer",
+    "cost_per_1k_eur": 7.77,
+    "listings": 314,
+    "open_after_review": 0.0,
+    "week": 3
+   },
+   {
+    "auto_share": 0.5556,
+    "category_accuracy": 0.9987,
+    "cohort": "established",
+    "cost_per_1k_eur": 7.99,
+    "listings": 792,
+    "open_after_review": 0.0,
+    "week": 4
+   },
+   {
+    "auto_share": 0.4067,
+    "category_accuracy": 0.9526,
+    "cohort": "importer",
+    "cost_per_1k_eur": 8.97,
+    "listings": 359,
+    "open_after_review": 0.0,
+    "week": 4
+   },
+   {
+    "auto_share": 0.5355,
+    "category_accuracy": 0.9943,
+    "cohort": "established",
+    "cost_per_1k_eur": 6.48,
+    "listings": 1055,
+    "open_after_review": 0.0,
+    "week": 5
+   },
+   {
+    "auto_share": 0.4194,
+    "category_accuracy": 0.9735,
+    "cohort": "importer",
+    "cost_per_1k_eur": 6.42,
+    "listings": 453,
+    "open_after_review": 0.0,
+    "week": 5
+   },
+   {
+    "auto_share": 0.5142,
+    "category_accuracy": 0.9956,
+    "cohort": "established",
+    "cost_per_1k_eur": 6.91,
+    "listings": 1589,
+    "open_after_review": 0.0,
+    "week": 6
+   },
+   {
+    "auto_share": 0.4383,
+    "category_accuracy": 0.9733,
+    "cohort": "importer",
+    "cost_per_1k_eur": 6.47,
+    "listings": 673,
+    "open_after_review": 0.0,
+    "week": 6
+   }
+  ]
+ },
+ "weeks": 6
+}

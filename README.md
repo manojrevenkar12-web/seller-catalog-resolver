@@ -11,13 +11,13 @@ A small model handles most listings. An LLM, or a VLM for facts that are only in
 
 > Generated from `results/` by `scr readme`. Do not edit by hand: edit `docs/README.template.md`.
 
-## Results (dev world, run once)
+## Results (held-out world, run once)
 
-This is a simulated marketplace with a known truth (see [Limits](#limits)), seed 61:
+This is a simulated marketplace with a known truth (see [Limits](#limits)), seed 6161:
 
-- 5,717 products and 290 sellers;
-- 4,271 listings in the reviewed catalogue the models learn from;
-- 7,589 new listings arriving over 6 weeks;
+- 5,606 products and 290 sellers;
+- 4,051 listings in the reviewed catalogue the models learn from;
+- 7,597 new listings arriving over 6 weeks;
 - a wave of bulk importers in week 3, writing in a style the catalogue has never seen.
 
 Every design sees the same listings, and the reader gives the same answers to every design that asks it about a listing.
@@ -28,33 +28,33 @@ Every design sees the same listings, and the reader gives the same answers to ev
 
 | Design | Right category | Key facets right | Published values right | Wrong values / 1k | **Fully findable** | Cost / 1k listings | Reviewer h / 1k |
 |---|---|---|---|---|---|---|---|
-| Seller's category + rules | 88.4% | 63.3% | 91.7% | 123 | **47.4%** | €0.00 | 0.00 |
-| Small models only | 97.2% | 70.5% | 96.2% | 60 | **53.6%** | €0.02 | 0.00 |
-| LLM/VLM on every listing | 93.4% | 69.7% | 87.7% | 211 | **54.0%** | €8.38 | 0.00 |
-| Cascade | 99.2% | 76.9% | 97.2% | 47 | **61.8%** | €6.62 | 0.14 |
-| Cascade, reader trusted | 99.1% | 76.9% | 92.7% | 130 | **61.9%** | €6.45 | 0.13 |
-| Cascade, no reviewers | 98.5% | 76.3% | 97.0% | 50 | **61.2%** | €2.61 | 0.00 |
-| Cascade, never retrained | 98.6% | 76.5% | 97.0% | 50 | **61.4%** | €7.32 | 0.16 |
-| Resolver (cascade + matching) | 99.2% | 79.2% | 97.1% | 51 | **65.4%** | €63.54 | 2.03 |
+| Seller's category + rules | 89.4% | 65.6% | 91.1% | 138 | **50.4%** | €0.00 | 0.00 |
+| Small models only | 97.0% | 72.4% | 96.0% | 65 | **56.5%** | €0.02 | 0.00 |
+| LLM/VLM on every listing | 93.8% | 72.4% | 88.3% | 207 | **57.6%** | €8.95 | 0.00 |
+| Cascade | 99.3% | 79.5% | 97.1% | 51 | **65.5%** | €6.17 | 0.12 |
+| Cascade, reader trusted | 99.3% | 79.5% | 93.4% | 122 | **65.6%** | €5.97 | 0.11 |
+| Cascade, no reviewers | 98.9% | 78.9% | 97.0% | 53 | **64.9%** | €2.62 | 0.00 |
+| Cascade, never retrained | 99.0% | 79.1% | 96.9% | 54 | **65.2%** | €6.86 | 0.14 |
+| Resolver (cascade + matching) | 99.3% | 81.0% | 97.0% | 55 | **68.0%** | €50.00 | 1.58 |
 
 *Fully findable* means the listing is in the right category and every key filter value is right. That is the listing a customer filtering by "18 V" and "4.0 Ah" actually finds.
 
 **What the numbers say:**
 
-- **The resolver makes 65.4% of new listings fully findable.** The alternatives:
-  - the seller's own category with rules: 47.4% (+18.1 points, 95% CI 17.2 to 18.9);
-  - the LLM/VLM on every listing: 54.0% (+11.5 points, CI 10.8 to 12.2).
-- **Wrong filter values per 1,000 listings, by design:** 51 for the resolver; 211 for the LLM on everything; 123 for seller rules. A wrong value is worse than an empty one: it shows a 12 V drill to someone who filtered for 18 V.
-- **Cost:** €6.62 per 1,000 listings for the cascade, against €8.38 for the LLM on everything.
-  - The reader is called on 49.1% of listings, and the VLM on 10.1% only.
-  - A person sees 1.4% of listings.
-  - Matching costs another 14.4 hours of pair review over the run, bringing the resolver to €63.54 per 1,000 listings.
-- **Grounding is what keeps the reader honest.** Trusting the reader's values instead of checking them against the text or photo raises wrong values from 47 to 130 per 1,000 listings.
-- **Category:** the cascade puts 99.2% of listings in the right category; sellers' own picks get 88.4% right.
-- **The ceiling is the listing itself.** Only 62.8% of new listings carry every key facet in their text or photo. For the rest, the resolver:
-  - asks the seller (443 missing facets per 1,000 listings);
-  - fills from the matched product page (398 facets filled);
-  - corrects seller errors where a reviewer confirmed the duplicate (20 facets corrected).
+- **The resolver makes 68.0% of new listings fully findable.** The alternatives:
+  - the seller's own category with rules: 50.4% (+17.6 points, 95% CI 16.8 to 18.5);
+  - the LLM/VLM on every listing: 57.6% (+10.5 points, CI 9.8 to 11.2).
+- **Wrong filter values per 1,000 listings, by design:** 55 for the resolver; 207 for the LLM on everything; 138 for seller rules. A wrong value is worse than an empty one: it shows a 12 V drill to someone who filtered for 18 V.
+- **Cost:** €6.17 per 1,000 listings for the cascade, against €8.95 for the LLM on everything.
+  - The reader is called on 46.5% of listings, and the VLM on 11.0% only.
+  - A person sees 1.2% of listings.
+  - Matching costs another 11.1 hours of pair review over the run, bringing the resolver to €50.00 per 1,000 listings.
+- **Grounding is what keeps the reader honest.** Trusting the reader's values instead of checking them against the text or photo raises wrong values from 51 to 122 per 1,000 listings.
+- **Category:** the cascade puts 99.3% of listings in the right category; sellers' own picks get 89.4% right.
+- **The ceiling is the listing itself.** Only 66.6% of new listings carry every key facet in their text or photo. For the rest, the resolver:
+  - asks the seller (387 missing facets per 1,000 listings);
+  - fills from the matched product page (290 facets filled);
+  - corrects seller errors where a reviewer confirmed the duplicate (27 facets corrected).
 
 ![Cost and quality](docs/charts/cost.svg)
 
@@ -64,19 +64,19 @@ Every design sees the same listings, and the reader gives the same answers to ev
 
 | Matching | Pair precision | Pair recall | Attached to existing page | …when GTIN or full model code is present | New listings in mixed clusters / 1k | Review hours |
 |---|---|---|---|---|---|---|
-| GTIN only | 83.8% | 23.5% | 24.7% | 34.4% | 62 | 0.0 |
-| Title similarity | 1.1% | 3.1% | 1.2% | 1.5% | 256 | 0.0 |
-| Classifier, no guards | 75.1% | 48.4% | 44.6% | 59.5% | 133 | 0.0 |
-| Resolver | 92.0% | 55.6% | 55.1% | 70.1% | 39 | 14.4 |
+| GTIN only | 80.7% | 22.9% | 24.3% | 34.6% | 65 | 0.0 |
+| Title similarity | 1.1% | 3.3% | 1.3% | 1.5% | 246 | 0.0 |
+| Classifier, no guards | 74.2% | 49.0% | 45.6% | 60.8% | 154 | 0.0 |
+| Resolver | 90.6% | 55.4% | 53.9% | 70.2% | 41 | 11.1 |
 
-The resolver attaches 55.1% of new listings to their existing product page; GTIN matching attaches 24.7%.
+The resolver attaches 53.9% of new listings to their existing product page; GTIN matching attaches 24.3%.
 
-Two guards keep its merges 92.0% precise, both written as code:
+Two guards keep its merges 90.6% precise, both written as code:
 
 - **Facets:** two listings whose published key facets disagree are never merged.
-- **Variants:** a new listing is not merged into one of several variant pages, such as the 2.0 Ah and 4.0 Ah kits, unless its facets or model code tell them apart. 1,004 high-scoring pairs were held for this reason.
+- **Variants:** a new listing is not merged into one of several variant pages, such as the 2.0 Ah and 4.0 Ah kits, unless its facets or model code tell them apart. 951 high-scoring pairs were held for this reason.
 
-With the same classifier and no guards, mixed clusters rise from 39 to 133 per 1,000 new listings. With GTIN matching they are 62, because sellers copy a sibling variant's GTIN. Merging on title similarity alone collapses whole brands together: titles such as "Precisa Wasserwaage" are identical across products.
+With the same classifier and no guards, mixed clusters rise from 41 to 154 per 1,000 new listings. With GTIN matching they are 65, because sellers copy a sibling variant's GTIN. Merging on title similarity alone collapses whole brands together: titles such as "Precisa Wasserwaage" are identical across products.
 
 ### Weekly retraining on what people and agreeing models confirm
 
@@ -87,26 +87,36 @@ Each week the small models retrain on two kinds of listing:
 - listings reviewers resolved;
 - listings where the small model and the reader independently agreed and every value is grounded.
 
-In the last week, the bulk importers' listings get the right category 98.4% of the time with retraining, and 95.4% with a model that was never retrained. The share handled with no reader and no person in the last two weeks is 47.8% against 42.0%.
+In the last week, the bulk importers' listings get the right category 99.0% of the time with retraining, and 97.3% with a model that was never retrained. The share handled with no reader and no person in the last two weeks is 50.1% against 42.9%.
 
 ### How many reviewer hours, and how good the reader must be
 
 | Reviewer hours a week | Fully findable | Wrong / 1k | Cost / 1k |
 |---|---|---|---|
-| 0 | 61.6% | 47 | €2.54 |
-| 1 | 61.8% | 47 | €6.62 |
-| 2 | 61.8% | 47 | €6.62 |
-| 45 | 61.8% | 47 | €6.62 |
-| 5 | 61.8% | 47 | €6.62 |
+| 0 | 65.2% | 50 | €2.54 |
+| 1 | 65.5% | 51 | €6.17 |
+| 2 | 65.5% | 51 | €6.17 |
+| 5 | 65.5% | 51 | €6.17 |
+| 45 | 65.5% | 51 | €6.17 |
 
-After grounding, people are needed for disagreements only (0.14 h per 1,000 listings). Their time is better spent on duplicate pairs.
+After grounding, people are needed for disagreements only (0.12 h per 1,000 listings). Their time is better spent on duplicate pairs.
 
 | Reader | LLM on everything: findable | wrong / 1k | Cascade: findable | wrong / 1k |
 |---|---|---|---|---|
-| stronger reader | 59.2% | 98 | 62.2% | 43 |
-| weaker reader | 48.8% | 310 | 61.6% | 50 |
+| stronger reader | 62.8% | 96 | 65.7% | 46 |
+| weaker reader | 52.6% | 304 | 65.2% | 54 |
 
 A stronger LLM narrows the gap but does not close it: an LLM still invents values that are not in the listing, and only a check against the text catches them.
+
+### Dashboard
+
+`cd dashboard && npm ci && npm run dev` opens the same numbers, plus resolved example listings with their evidence highlighted.
+
+| One listing at a time | Designs compared |
+|---|---|
+| ![Listings view](docs/screens/listings.png) | ![Designs view](docs/screens/designs.png) |
+| **Duplicate offers** | **Weeks and claims** |
+| ![Matching view](docs/screens/matching.png) | ![Weekly view](docs/screens/weekly.png) |
 
 ## How it works
 
@@ -157,7 +167,7 @@ cd dashboard && npm ci && npm run dev   # the dashboard
 
 The claims in `configs/claims.yml` were written after the dev world and committed before the held-out world was run. `results/heldout.lock` records the commit. The held-out world was run once; see `docs/HELDOUT_LOG.md`.
 
-**15 of 15 hold on the dev world.**
+**15 of 15 hold on the heldout world.**
 
 | | Claim |
 |---|---|
